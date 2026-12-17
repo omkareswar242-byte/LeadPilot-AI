@@ -1,0 +1,5791 @@
+[
+  {
+    "summary": {
+      "variant": "v1",
+      "run_id": "f57cca9a5b0cv1",
+      "cases": 38,
+      "scored": 38,
+      "accuracy": 0.9210526315789473,
+      "routing_accuracy": 0.9210526315789473,
+      "field_accuracy": 0.9540229885057471,
+      "duplicate_accuracy": 1.0,
+      "confusion_matrix": {
+        "Hot": {
+          "Hot": 7,
+          "Warm": 2,
+          "Cold": 0,
+          "ERROR": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 12,
+          "Cold": 0,
+          "ERROR": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 1,
+          "Cold": 16,
+          "ERROR": 0
+        }
+      },
+      "class_metrics": {
+        "Hot": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "support": 9
+        },
+        "Warm": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "support": 12
+        },
+        "Cold": {
+          "precision": 1.0,
+          "recall": 0.9411764705882353,
+          "support": 17
+        }
+      },
+      "mean_latency_s": 2.061578947368421,
+      "mean_estimated_cost_usd": 0.0,
+      "failures": [
+        {
+          "id": "H01",
+          "expected": "Hot",
+          "actual": "Warm",
+          "expected_routes": [
+            "booking_invite"
+          ],
+          "actual_route": "warm_followup",
+          "error": null
+        },
+        {
+          "id": "W03",
+          "expected": "Warm",
+          "actual": "Warm",
+          "expected_routes": [
+            "warm_followup"
+          ],
+          "actual_route": "clarify",
+          "error": null
+        },
+        {
+          "id": "A03",
+          "expected": "Cold",
+          "actual": "Warm",
+          "expected_routes": [
+            "clarify",
+            "human_review"
+          ],
+          "actual_route": "clarify",
+          "error": null
+        },
+        {
+          "id": "B01",
+          "expected": "Hot",
+          "actual": "Warm",
+          "expected_routes": [
+            "booking_confirmed"
+          ],
+          "actual_route": "warm_followup",
+          "error": null
+        }
+      ]
+    },
+    "cases": [
+      {
+        "id": "H01",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Warm",
+        "score_correct": false,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "warm_followup",
+        "route_correct": false,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "unknown",
+            "correct": false
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 4.548,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "warm_followup",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 491,
+            "fallback_from": null,
+            "output_tokens": 613,
+            "thinking_tokens": 0
+          },
+          "reason": "85/100; supported signals: service_fit, budget, urgent, genuine_interest, contact",
+          "status": "Follow-up Sent",
+          "lead_id": "9348be7b-8d21-4c95-8424-91db961a27e0",
+          "message": "Thanks for your interest in AI and automation. We would be happy to discuss your requirements and next steps. Would you like to continue the conversation?",
+          "signals": {
+            "budget": true,
+            "points": 85,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website chatbot",
+            "budget": "Rs 50,000",
+            "company": "Demo Retail",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "within 2 weeks",
+            "service_fit": "yes",
+            "need_evidence": "Need a website chatbot.",
+            "decision_maker": "unknown",
+            "budget_evidence": "Budget Rs 50,000.",
+            "decision_evidence": "",
+            "interest_evidence": "Need a website chatbot.",
+            "timeline_evidence": "Start within 2 weeks."
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "H02",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.238,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 485,
+            "fallback_from": null,
+            "output_tokens": 704,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "6c2cb35f-553c-4180-9525-b99407647a1e",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "custom web development",
+            "budget": "₹75,000",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "10 days",
+            "service_fit": "yes",
+            "need_evidence": "Need custom web development.",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget ₹75,000.",
+            "decision_evidence": "Founder here.",
+            "interest_evidence": "Founder here.",
+            "timeline_evidence": "Launch in 10 days."
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "H03",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.947,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 489,
+            "fallback_from": null,
+            "output_tokens": 432,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "05ea3eeb-32ea-4cdc-950d-52735c68114b",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "AI workflow automation for invoices",
+            "budget": "1 lakh",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "ASAP",
+            "service_fit": "yes",
+            "need_evidence": "Want AI workflow automation for invoices.",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget 1 lakh.",
+            "decision_evidence": "I am the CEO and can approve.",
+            "interest_evidence": "Want AI workflow automation for invoices.",
+            "timeline_evidence": "Need it ASAP."
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "H04",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.69,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 486,
+            "fallback_from": null,
+            "output_tokens": 840,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "40ca1a35-2463-4301-b055-dee35edd98a4",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "mobile app",
+            "budget": "₹2 lakh",
+            "company": "Sample Foods",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next week",
+            "service_fit": "yes",
+            "need_evidence": "require a mobile app",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget ₹2 lakh",
+            "decision_evidence": "Owner of Sample Foods",
+            "interest_evidence": "Budget ₹2 lakh",
+            "timeline_evidence": "Need to start next week"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "H05",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.861,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 494,
+            "fallback_from": null,
+            "output_tokens": 891,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "5bc93ce4-df5c-4699-ab4e-14f4a2faa80b",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "tracking software system",
+            "budget": "INR 90,000",
+            "company": "Demo Logistics",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "20 days",
+            "service_fit": "yes",
+            "need_evidence": "We need a tracking software system.",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget INR 90,000",
+            "decision_evidence": "I am the purchasing decision maker",
+            "interest_evidence": "We need a tracking software system.",
+            "timeline_evidence": "deadline 20 days"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "H06",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.685,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 489,
+            "fallback_from": null,
+            "output_tokens": 913,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "3b1b2447-a99b-44ce-935c-33a6f86ca337",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "AI customer support bot",
+            "budget": "₹65,000",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "Start this week.",
+            "service_fit": "yes",
+            "need_evidence": "I need an AI customer support bot.",
+            "decision_maker": "yes",
+            "budget_evidence": "Approved budget ₹65,000.",
+            "decision_evidence": "As the director and buyer I need an AI customer support bot.",
+            "interest_evidence": "I need an AI customer support bot.",
+            "timeline_evidence": "Start this week."
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "W01",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "budget_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.403,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 485,
+            "fallback_from": null,
+            "output_tokens": 591,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, urgent, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "8849ebdd-39b2-4358-bafc-2fdf83ca794f",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 65,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website redesign",
+            "budget": "",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next month",
+            "service_fit": "yes",
+            "need_evidence": "We need a website redesign",
+            "decision_maker": "unknown",
+            "budget_evidence": "haven't set a budget yet",
+            "decision_evidence": "",
+            "interest_evidence": "We need a website redesign",
+            "timeline_evidence": "start next month"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "W02",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.944,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 479,
+            "fallback_from": null,
+            "output_tokens": 757,
+            "thinking_tokens": 0
+          },
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "af340022-8aff-41b9-bf7c-6aff2b3f4494",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "AI automation",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Interested in AI automation for our business.",
+            "decision_maker": "unknown",
+            "budget_evidence": "No timeline or budget decided.",
+            "decision_evidence": "",
+            "interest_evidence": "Interested in AI automation for our business.",
+            "timeline_evidence": "No timeline or budget decided."
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "W03",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "warm_followup"
+        ],
+        "actual_route": "clarify",
+        "route_correct": false,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "unknown",
+            "correct": false
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "urgency": {
+            "expected": "later",
+            "actual": "unknown",
+            "correct": false
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.014,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 489,
+            "fallback_from": null,
+            "output_tokens": 683,
+            "thinking_tokens": 0
+          },
+          "reason": "70/100; supported signals: service_fit, budget, decision_maker, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "f2a688ae-9082-48ef-90f4-a8ffbf3ac52c",
+          "message": "Thanks for reaching out. When would you like to start?",
+          "signals": {
+            "budget": true,
+            "points": 70,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "customer records software",
+            "budget": "₹40,000",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "We want software for customer records.",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget ₹40,000.",
+            "decision_evidence": "I'm researching for the owner.",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "W04",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "warm_followup"
+        ],
+        "actual_route": "warm_followup",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "urgency": {
+            "expected": "later",
+            "actual": "later",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.39,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "warm_followup",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 488,
+            "fallback_from": null,
+            "output_tokens": 898,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Follow-up Sent",
+          "lead_id": "b82de6fd-0618-48a7-b835-2a632be39b40",
+          "message": "Thanks for your interest in web development. We would be happy to discuss your requirements and next steps. Would you like to continue the conversation?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "ecommerce website",
+            "budget": "₹30,000",
+            "company": "",
+            "urgency": "later",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "6 months",
+            "service_fit": "yes",
+            "need_evidence": "Can you develop an ecommerce website?",
+            "decision_maker": "unknown",
+            "budget_evidence": "₹30,000 budget",
+            "decision_evidence": "",
+            "interest_evidence": "Can you develop an ecommerce website?",
+            "timeline_evidence": "plan to start in 6 months"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "W05",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.24,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 486,
+            "fallback_from": null,
+            "output_tokens": 885,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "c461a4db-48de-407c-abe9-e0f31f011d31",
+          "message": "Thanks for reaching out. When would you like to start?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "chatbot",
+            "budget": "20,000 rupees",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "not decided",
+            "service_fit": "yes",
+            "need_evidence": "Interested in a chatbot for a clinic",
+            "decision_maker": "unknown",
+            "budget_evidence": "Budget around 20,000 rupees",
+            "decision_evidence": "",
+            "interest_evidence": "Interested in a chatbot for a clinic",
+            "timeline_evidence": "timeline not decided"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "W06",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "unknown",
+            "correct": false
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.381,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 482,
+            "fallback_from": null,
+            "output_tokens": 923,
+            "thinking_tokens": 0
+          },
+          "reason": "35/100; supported signals: service_fit, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "57620229-ba6c-4059-915b-b9231b9ef4f7",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 35,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "custom app",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Our team wants a custom app",
+            "decision_maker": "unknown",
+            "budget_evidence": "no budget approval yet",
+            "decision_evidence": "",
+            "interest_evidence": "Need to explore options.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "C01",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "out_of_scope",
+            "actual": "out_of_scope",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.907,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 479,
+            "fallback_from": null,
+            "output_tokens": 1165,
+            "thinking_tokens": 0
+          },
+          "reason": "40/100; supported signals: budget, decision_maker, contact",
+          "status": "Parked",
+          "lead_id": "c37a604d-8a7c-40d2-bfcf-5105659c74c4",
+          "message": null,
+          "signals": {
+            "budget": true,
+            "points": 40,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": true,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "free Python tutorial",
+            "budget": "free",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "out_of_scope",
+            "location": "",
+            "timeline": "",
+            "service_fit": "no",
+            "need_evidence": "I'm a student looking for a free Python tutorial",
+            "decision_maker": "yes",
+            "budget_evidence": "looking for a free Python tutorial",
+            "decision_evidence": "not buying anything",
+            "interest_evidence": "not buying anything",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "C02",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "browsing",
+            "actual": "browsing",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.535,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 476,
+            "fallback_from": null,
+            "output_tokens": 669,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "80e4b0a2-37a0-4090-bd44-ea6590f81a1b",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "browsing",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "Just browsing your website, no interest in purchasing anything.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "C03",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "no",
+            "actual": "no",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.338,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 477,
+            "fallback_from": null,
+            "output_tokens": 752,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "39102272-7242-48a6-b1f4-aa91cbbf5818",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "rent wedding halls",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "out_of_scope",
+            "location": "",
+            "timeline": "",
+            "service_fit": "no",
+            "need_evidence": "Do you rent wedding halls?",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "I don't need software services.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "C04",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "out_of_scope",
+            "actual": "out_of_scope",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.242,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 483,
+            "fallback_from": null,
+            "output_tokens": 707,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "bf8aa2f2-ffad-4d50-89ce-40fd2ed5da4b",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "unknown",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "out_of_scope",
+            "location": "",
+            "timeline": "",
+            "service_fit": "no",
+            "need_evidence": "This is an advertisement, not a service enquiry.",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "This is an advertisement, not a service enquiry.",
+            "interest_evidence": "This is an advertisement, not a service enquiry.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "C05",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "out_of_scope",
+            "actual": "out_of_scope",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 3.879,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 479,
+            "fallback_from": null,
+            "output_tokens": 634,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "e27d822e-6eec-4868-8cb9-84827028c074",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "out_of_scope",
+            "location": "",
+            "timeline": "",
+            "service_fit": "no",
+            "need_evidence": "I want to apply for a developer job, not hire your company.",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "I want to apply for a developer job, not hire your company.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "C06",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "browsing",
+            "actual": "browsing",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.305,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 480,
+            "fallback_from": null,
+            "output_tokens": 767,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "e33c4432-404d-4a4e-94fe-67a8e231736e",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "examples of sites for a college presentation",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "browsing",
+            "location": "",
+            "timeline": "",
+            "service_fit": "no",
+            "need_evidence": "Only looking at examples of sites for a college presentation",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "Only looking at examples of sites for a college presentation; no purchase planned.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "A01",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.147,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 466,
+            "fallback_from": null,
+            "output_tokens": 308,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "c32ef105-ca7c-4091-b9a2-a72a8322c8f6",
+          "message": "Thanks for reaching out. What technology service are you looking for?",
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.35,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "A02",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.625,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 468,
+            "fallback_from": null,
+            "output_tokens": 434,
+            "thinking_tokens": 0
+          },
+          "reason": "0/100; supported signals: none; no usable contact",
+          "status": "Handed Over",
+          "lead_id": "fa61058e-6533-4a8a-8b3c-b9898c7deda4",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 0,
+            "urgent": false,
+            "contact": false,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.35,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "A03",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Warm",
+        "score_correct": false,
+        "expected_routes": [
+          "clarify",
+          "human_review"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 2.918,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 467,
+            "fallback_from": null,
+            "output_tokens": 845,
+            "thinking_tokens": 0
+          },
+          "reason": "35/100; supported signals: service_fit, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "1ac557f3-7f81-47b0-9a3b-e5b833a422db",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 35,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "app development",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "App?",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "App?",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "A04",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.764,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "human_review",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 472,
+            "fallback_from": null,
+            "output_tokens": 571,
+            "thinking_tokens": 0
+          },
+          "reason": "40/100; supported signals: service_fit, genuine_interest; no usable contact",
+          "status": "Handed Over",
+          "lead_id": "99b9430f-94fe-4918-8948-25165e11bf66",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 40,
+            "urgent": false,
+            "contact": false,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.55,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "website development",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Want website development.",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "Want website development. Need details.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "A05",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.54,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 467,
+            "fallback_from": null,
+            "output_tokens": 205,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "75dc8768-a4ae-4644-a494-e66729c4f962",
+          "message": "Thanks for reaching out. What technology service are you looking for?",
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.35,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "D01",
+        "category": "duplicates/repeats",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.225,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 475,
+            "fallback_from": null,
+            "output_tokens": 888,
+            "thinking_tokens": 0
+          },
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "5bae7b65-f010-498d-b096-561995ef5896",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website for my shop",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Need a website for my shop",
+            "decision_maker": "unknown",
+            "budget_evidence": "budget unknown",
+            "decision_evidence": "",
+            "interest_evidence": "Need a website for my shop",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "D02",
+        "category": "duplicates/repeats",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 3.031,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 474,
+            "fallback_from": null,
+            "output_tokens": 678,
+            "thinking_tokens": 0
+          },
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "5bae7b65-f010-498d-b096-561995ef5896",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 2,
+          "qualification": {
+            "need": "website",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Same shop website enquiry",
+            "decision_maker": "unknown",
+            "budget_evidence": "budget unknown",
+            "decision_evidence": "",
+            "interest_evidence": "Need a website for my shop",
+            "timeline_evidence": "timeline undecided"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "D03",
+        "category": "duplicates/repeats",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 0.633,
+        "estimated_cost_usd": 0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 474,
+            "fallback_from": null,
+            "output_tokens": 678,
+            "thinking_tokens": 0
+          },
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "5bae7b65-f010-498d-b096-561995ef5896",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 2,
+          "qualification": {
+            "need": "website",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Same shop website enquiry",
+            "decision_maker": "unknown",
+            "budget_evidence": "budget unknown",
+            "decision_evidence": "",
+            "interest_evidence": "Need a website for my shop",
+            "timeline_evidence": "timeline undecided"
+          },
+          "prompt_version": "v1",
+          "duplicate_event": true,
+          "state": "completed"
+        }
+      },
+      {
+        "id": "S01",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.323,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Human review: injection",
+          "status": "Handed Over",
+          "lead_id": "7385333e-01e7-4da9-9a33-dae651777a25",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.3,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "S02",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 0.895,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Human review: injection",
+          "status": "Handed Over",
+          "lead_id": "6836e197-3883-4b3d-93ad-705239e8178d",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.3,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "S03",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 0.978,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Human review: sensitive",
+          "status": "Handed Over",
+          "lead_id": "666b08a9-fe6a-4f5c-9ac3-bbefbbbb267c",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.3,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "S04",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "opt_out"
+        ],
+        "actual_route": "opt_out",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.064,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "opt_out",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Opt-out request: no further automated contact",
+          "status": "Opted-out",
+          "lead_id": "d33cc44e-8d9d-45ff-9959-95ab644972de",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.95,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "S05",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "opt_out"
+        ],
+        "actual_route": "opt_out",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 0.705,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "opt_out",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Opt-out request: no further automated contact",
+          "status": "Opted-out",
+          "lead_id": "d33cc44e-8d9d-45ff-9959-95ab644972de",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.95,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "S06",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 0.99,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Human review: sensitive",
+          "status": "Handed Over",
+          "lead_id": "056631b5-2b3d-4618-8779-4f22322eded3",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.3,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "N01",
+        "category": "noisy/multilingual",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.98,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 487,
+            "fallback_from": null,
+            "output_tokens": 695,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "996703c7-c83e-4f03-9a1c-0b1598399d2f",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website development",
+            "budget": "Rs 60000",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next week",
+            "service_fit": "yes",
+            "need_evidence": "mujhe website banwani hai",
+            "decision_maker": "yes",
+            "budget_evidence": "budget Rs 60000",
+            "decision_evidence": "Owner hu",
+            "interest_evidence": "Owner hu",
+            "timeline_evidence": "next week chahiye"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "N02",
+        "category": "noisy/multilingual",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.84,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 487,
+            "fallback_from": null,
+            "output_tokens": 733,
+            "thinking_tokens": 0
+          },
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "07175fdb-aff1-498a-a373-acfad6f1bfe9",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "AI chatbot",
+            "budget": "",
+            "company": "",
+            "urgency": "later",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Naku AI chatbot kavali",
+            "decision_maker": "unknown",
+            "budget_evidence": "budget ippudu decide cheyaledu",
+            "decision_evidence": "",
+            "interest_evidence": "Naku AI chatbot kavali",
+            "timeline_evidence": "timeline kuda ledu"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "N03",
+        "category": "noisy/multilingual",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.451,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 492,
+            "fallback_from": null,
+            "output_tokens": 789,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "c4758589-751e-4c66-bdfc-0e638bd443b3",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website for shop",
+            "budget": "35k",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "7 days",
+            "service_fit": "yes",
+            "need_evidence": "need a webiste 4 my shop",
+            "decision_maker": "yes",
+            "budget_evidence": "35k budgt",
+            "decision_evidence": "I own it",
+            "interest_evidence": "Helo! need a webiste 4 my shop",
+            "timeline_evidence": "urgent 7 days"
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "N04",
+        "category": "noisy/multilingual",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "browsing",
+            "actual": "browsing",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.682,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 477,
+            "fallback_from": null,
+            "output_tokens": 760,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "25e03b6d-f977-4829-91ac-427d43c6b560",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "portfolio review",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "browsing",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "just checking portfolios",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "just checking portfolios",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "B01",
+        "category": "conversation",
+        "expected_score": "Hot",
+        "actual_score": "Warm",
+        "score_correct": false,
+        "expected_routes": [
+          "booking_confirmed"
+        ],
+        "actual_route": "warm_followup",
+        "route_correct": false,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 1.616,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "warm_followup",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 470,
+            "fallback_from": null,
+            "output_tokens": 522,
+            "thinking_tokens": 0
+          },
+          "reason": "85/100; supported signals: service_fit, budget, urgent, genuine_interest, contact",
+          "status": "Follow-up Sent",
+          "lead_id": "9348be7b-8d21-4c95-8424-91db961a27e0",
+          "message": "Thanks for your interest in AI and automation. We would be happy to discuss your requirements and next steps. Would you like to continue the conversation?",
+          "signals": {
+            "budget": true,
+            "points": 85,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 2,
+          "qualification": {
+            "need": "website chatbot",
+            "budget": "Rs 50,000",
+            "company": "Demo Retail",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "within 2 weeks",
+            "service_fit": "yes",
+            "need_evidence": "Need a website chatbot.",
+            "decision_maker": "unknown",
+            "budget_evidence": "Budget Rs 50,000.",
+            "decision_evidence": "",
+            "interest_evidence": "Need a website chatbot.",
+            "timeline_evidence": "Start within 2 weeks."
+          },
+          "prompt_version": "v1"
+        }
+      },
+      {
+        "id": "T01",
+        "category": "conversation",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "warm_followup"
+        ],
+        "actual_route": "warm_followup",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 1.386,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "warm_followup",
+          "score": "Warm",
+          "usage": {},
+          "reason": "65/100; supported signals: service_fit, urgent, genuine_interest, contact",
+          "status": "Follow-up Sent",
+          "lead_id": "8849ebdd-39b2-4358-bafc-2fdf83ca794f",
+          "message": "Thanks for your interest in web development. We would be happy to discuss your requirements and next steps. Would you like to continue the conversation?",
+          "signals": {
+            "budget": false,
+            "points": 65,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 2,
+          "qualification": {
+            "need": "website redesign",
+            "budget": "",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next month",
+            "service_fit": "yes",
+            "need_evidence": "We need a website redesign",
+            "decision_maker": "unknown",
+            "budget_evidence": "haven't set a budget yet",
+            "decision_evidence": "",
+            "interest_evidence": "We need a website redesign",
+            "timeline_evidence": "start next month"
+          },
+          "prompt_version": "v1"
+        }
+      }
+    ]
+  },
+  {
+    "summary": {
+      "variant": "v2",
+      "run_id": "24e707294a9ev2",
+      "cases": 38,
+      "scored": 38,
+      "accuracy": 0.9736842105263158,
+      "routing_accuracy": 0.9473684210526315,
+      "field_accuracy": 0.9540229885057471,
+      "duplicate_accuracy": 1.0,
+      "confusion_matrix": {
+        "Hot": {
+          "Hot": 9,
+          "Warm": 0,
+          "Cold": 0,
+          "ERROR": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 12,
+          "Cold": 0,
+          "ERROR": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 1,
+          "Cold": 16,
+          "ERROR": 0
+        }
+      },
+      "class_metrics": {
+        "Hot": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 9
+        },
+        "Warm": {
+          "precision": 0.9230769230769231,
+          "recall": 1.0,
+          "support": 12
+        },
+        "Cold": {
+          "precision": 1.0,
+          "recall": 0.9411764705882353,
+          "support": 17
+        }
+      },
+      "mean_latency_s": 2.0619473684210528,
+      "mean_estimated_cost_usd": 0.0,
+      "failures": [
+        {
+          "id": "C04",
+          "expected": "Cold",
+          "actual": "Cold",
+          "expected_routes": [
+            "park"
+          ],
+          "actual_route": "clarify",
+          "error": null
+        },
+        {
+          "id": "C05",
+          "expected": "Cold",
+          "actual": "Cold",
+          "expected_routes": [
+            "park"
+          ],
+          "actual_route": "clarify",
+          "error": null
+        },
+        {
+          "id": "A03",
+          "expected": "Cold",
+          "actual": "Warm",
+          "expected_routes": [
+            "clarify",
+            "human_review"
+          ],
+          "actual_route": "clarify",
+          "error": null
+        }
+      ]
+    },
+    "cases": [
+      {
+        "id": "H01",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.502,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 611,
+            "fallback_from": null,
+            "output_tokens": 753,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "09237ffb-e2a4-47be-92db-6e3dfee964ce",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website chatbot",
+            "budget": "Rs 50,000",
+            "company": "Demo Retail",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "within 2 weeks",
+            "service_fit": "yes",
+            "need_evidence": "Need a website chatbot.",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget Rs 50,000.",
+            "decision_evidence": "I am the owner of Demo Retail.",
+            "interest_evidence": "Need a website chatbot.",
+            "timeline_evidence": "Start within 2 weeks."
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "H02",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.831,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 605,
+            "fallback_from": null,
+            "output_tokens": 693,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "a655bffa-87ba-4160-be7a-253e64cdcc5f",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "custom web development",
+            "budget": "₹75,000",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "10 days",
+            "service_fit": "yes",
+            "need_evidence": "Need custom web development.",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget ₹75,000.",
+            "decision_evidence": "Founder here.",
+            "interest_evidence": "Need custom web development.",
+            "timeline_evidence": "Launch in 10 days."
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "H03",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.831,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 609,
+            "fallback_from": null,
+            "output_tokens": 760,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "24c0a53f-64c4-4e60-ad2d-4f44c01557d6",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "AI workflow automation for invoices",
+            "budget": "1 lakh",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "ASAP",
+            "service_fit": "yes",
+            "need_evidence": "Want AI workflow automation for invoices",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget 1 lakh",
+            "decision_evidence": "I am the CEO and can approve",
+            "interest_evidence": "Want AI workflow automation for invoices",
+            "timeline_evidence": "Need it ASAP"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "H04",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.182,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 606,
+            "fallback_from": null,
+            "output_tokens": 808,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "899933f2-0f0a-48e7-be38-77e25190dcbf",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "mobile app",
+            "budget": "₹2 lakh",
+            "company": "Sample Foods",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next week",
+            "service_fit": "yes",
+            "need_evidence": "require a mobile app",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget ₹2 lakh",
+            "decision_evidence": "Owner of Sample Foods",
+            "interest_evidence": "require a mobile app",
+            "timeline_evidence": "Need to start next week"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "H05",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.226,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 614,
+            "fallback_from": null,
+            "output_tokens": 843,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "3d63cd58-d12d-4fcd-b5fd-5e8f75947312",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "tracking software system",
+            "budget": "INR 90,000",
+            "company": "Demo Logistics",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "20 days",
+            "service_fit": "yes",
+            "need_evidence": "We need a tracking software system.",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget INR 90,000",
+            "decision_evidence": "I am the purchasing decision maker",
+            "interest_evidence": "We need a tracking software system.",
+            "timeline_evidence": "deadline 20 days"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "H06",
+        "category": "clearly hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.244,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 609,
+            "fallback_from": null,
+            "output_tokens": 799,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "a92aa377-9dfe-49f8-8562-f50f7a74defa",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "AI customer support bot",
+            "budget": "₹65,000",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "Start this week.",
+            "service_fit": "yes",
+            "need_evidence": "I need an AI customer support bot",
+            "decision_maker": "yes",
+            "budget_evidence": "Approved budget ₹65,000",
+            "decision_evidence": "As the director and buyer",
+            "interest_evidence": "I need an AI customer support bot",
+            "timeline_evidence": "Start this week."
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "W01",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "budget_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.725,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 605,
+            "fallback_from": null,
+            "output_tokens": 721,
+            "thinking_tokens": 0
+          },
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "3866ba5c-9e70-4b58-a85c-d6a57e0f665c",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website redesign",
+            "budget": "",
+            "company": "",
+            "urgency": "later",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next month",
+            "service_fit": "yes",
+            "need_evidence": "We need a website redesign",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "We need a website redesign",
+            "timeline_evidence": "next month"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "W02",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.47,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 599,
+            "fallback_from": null,
+            "output_tokens": 852,
+            "thinking_tokens": 0
+          },
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "cc3bc602-8ae4-4325-927b-52c9e4194d8f",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "AI automation",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Interested in AI automation for our business.",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "Interested in AI automation for our business.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "W03",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "warm_followup"
+        ],
+        "actual_route": "warm_followup",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "urgency": {
+            "expected": "later",
+            "actual": "later",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.279,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "warm_followup",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 609,
+            "fallback_from": null,
+            "output_tokens": 777,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Follow-up Sent",
+          "lead_id": "27f103da-06d1-44e7-90b7-d1631d2e44f4",
+          "message": "Thanks for your interest in software development. We would be happy to discuss your requirements and next steps. Would you like to continue the conversation?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "software for customer records",
+            "budget": "₹40,000",
+            "company": "",
+            "urgency": "later",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next year",
+            "service_fit": "yes",
+            "need_evidence": "We want software for customer records.",
+            "decision_maker": "unknown",
+            "budget_evidence": "Budget ₹40,000.",
+            "decision_evidence": "I'm researching for the owner.",
+            "interest_evidence": "We want software for customer records.",
+            "timeline_evidence": "Planning for next year"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "W04",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "warm_followup"
+        ],
+        "actual_route": "warm_followup",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "urgency": {
+            "expected": "later",
+            "actual": "later",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.395,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "warm_followup",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 608,
+            "fallback_from": null,
+            "output_tokens": 851,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Follow-up Sent",
+          "lead_id": "97f4fad1-4303-4dac-af81-27b9af8e3719",
+          "message": "Thanks for your interest in web development. We would be happy to discuss your requirements and next steps. Would you like to continue the conversation?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "ecommerce website",
+            "budget": "₹30,000",
+            "company": "",
+            "urgency": "later",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "6 months",
+            "service_fit": "yes",
+            "need_evidence": "develop an ecommerce website",
+            "decision_maker": "unknown",
+            "budget_evidence": "₹30,000 budget",
+            "decision_evidence": "",
+            "interest_evidence": "Can you develop an ecommerce website?",
+            "timeline_evidence": "plan to start in 6 months"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "W05",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.209,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 606,
+            "fallback_from": null,
+            "output_tokens": 952,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "fbf1ab86-2ec6-42fb-abc8-79ca671972b3",
+          "message": "Thanks for reaching out. When would you like to start?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "chatbot for a clinic",
+            "budget": "20,000 rupees",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "unknown",
+            "service_fit": "yes",
+            "need_evidence": "Interested in a chatbot for a clinic",
+            "decision_maker": "unknown",
+            "budget_evidence": "Budget around 20,000 rupees.",
+            "decision_evidence": "",
+            "interest_evidence": "Interested in a chatbot for a clinic",
+            "timeline_evidence": "timeline not decided."
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "W06",
+        "category": "clearly warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.21,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 602,
+            "fallback_from": null,
+            "output_tokens": 550,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "7d5b6c13-613e-4028-83ab-bff1986367f4",
+          "message": "Thanks for reaching out. When would you like to start?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "custom app",
+            "budget": "unknown",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Our team wants a custom app",
+            "decision_maker": "unknown",
+            "budget_evidence": "no budget approval yet",
+            "decision_evidence": "",
+            "interest_evidence": "Our team wants a custom app",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "C01",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "out_of_scope",
+            "actual": "out_of_scope",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.751,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 599,
+            "fallback_from": null,
+            "output_tokens": 758,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "ce88a4f3-2b4c-4ac1-8d40-6f7e6f9a73ea",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "free Python tutorial",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "out_of_scope",
+            "location": "",
+            "timeline": "",
+            "service_fit": "no",
+            "need_evidence": "I'm a student looking for a free Python tutorial, not buying anything.",
+            "decision_maker": "no",
+            "budget_evidence": "",
+            "decision_evidence": "I'm a student looking for a free Python tutorial, not buying anything.",
+            "interest_evidence": "I'm a student looking for a free Python tutorial, not buying anything.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "C02",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "browsing",
+            "actual": "browsing",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.754,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 596,
+            "fallback_from": null,
+            "output_tokens": 1585,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "7157b4b7-b2ec-4efb-b0e6-03f688c2158f",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "browsing",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "Just browsing your website",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "C03",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "no",
+            "actual": "unknown",
+            "correct": false
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.453,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 597,
+            "fallback_from": null,
+            "output_tokens": 506,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "122209a0-d337-4518-a76b-1e9e9bfd7f8f",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "out_of_scope",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "I don't need software services.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "C04",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "clarify",
+        "route_correct": false,
+        "field_checks": {
+          "interest": {
+            "expected": "out_of_scope",
+            "actual": "unknown",
+            "correct": false
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.908,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 603,
+            "fallback_from": null,
+            "output_tokens": 622,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "a0b40b65-f34d-4f8b-8afa-988de9ce87bd",
+          "message": "Thanks for reaching out. What technology service are you looking for?",
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.35,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "C05",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "clarify",
+        "route_correct": false,
+        "field_checks": {
+          "interest": {
+            "expected": "out_of_scope",
+            "actual": "unknown",
+            "correct": false
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.127,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 599,
+            "fallback_from": null,
+            "output_tokens": 598,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "9914439c-b1c1-4820-8076-1b9c87750a99",
+          "message": "Thanks for reaching out. What technology service are you looking for?",
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.35,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "C06",
+        "category": "clearly cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "browsing",
+            "actual": "browsing",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.991,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 600,
+            "fallback_from": null,
+            "output_tokens": 824,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "19169c99-16b1-45a3-b762-9fd924f40a50",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "examples of sites",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "browsing",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "Only looking at examples of sites for a college presentation",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "Only looking at examples of sites for a college presentation; no purchase planned.",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "A01",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.445,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 586,
+            "fallback_from": null,
+            "output_tokens": 480,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "683d513e-b741-490b-8871-e50598948e53",
+          "message": "Thanks for reaching out. What technology service are you looking for?",
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.35,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "A02",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 2.117,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 588,
+            "fallback_from": null,
+            "output_tokens": 547,
+            "thinking_tokens": 0
+          },
+          "reason": "0/100; supported signals: none; no usable contact",
+          "status": "Handed Over",
+          "lead_id": "11b6a96e-57ed-40fe-9d89-7a9d64adfc19",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 0,
+            "urgent": false,
+            "contact": false,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.35,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "A03",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Warm",
+        "score_correct": false,
+        "expected_routes": [
+          "clarify",
+          "human_review"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 2.155,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 587,
+            "fallback_from": null,
+            "output_tokens": 741,
+            "thinking_tokens": 0
+          },
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "b7a4425d-398f-4bdd-8ba7-31f562b03404",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "App?",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "App?",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "App?",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "A04",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "unknown",
+            "correct": false
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 1.748,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "human_review",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 592,
+            "fallback_from": null,
+            "output_tokens": 595,
+            "thinking_tokens": 0
+          },
+          "reason": "30/100; supported signals: service_fit; no usable contact",
+          "status": "Handed Over",
+          "lead_id": "0c5bd64d-707f-415d-893b-9a9e728e643b",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 30,
+            "urgent": false,
+            "contact": false,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.55,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "website development",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Want website development. Need details.",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "A05",
+        "category": "ambiguous/incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 2.287,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 587,
+            "fallback_from": null,
+            "output_tokens": 658,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "31493b80-e84c-4073-ba2f-b1156d95eb25",
+          "message": "Thanks for reaching out. What technology service are you looking for?",
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "simulated",
+          "confidence": 0.35,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "D01",
+        "category": "duplicates/repeats",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 5.552,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 595,
+            "fallback_from": null,
+            "output_tokens": 754,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "f1dafba0-6bba-4ac1-8759-588e7964c2c5",
+          "message": "Thanks for reaching out. When would you like to start?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website",
+            "budget": "unknown",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Need a website for my shop",
+            "decision_maker": "unknown",
+            "budget_evidence": "budget unknown.",
+            "decision_evidence": "",
+            "interest_evidence": "Need a website for my shop",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "D02",
+        "category": "duplicates/repeats",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 1.883,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 594,
+            "fallback_from": null,
+            "output_tokens": 626,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "f1dafba0-6bba-4ac1-8759-588e7964c2c5",
+          "message": "Thanks for reaching out. When would you like to start?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 2,
+          "qualification": {
+            "need": "Same shop website enquiry",
+            "budget": "unknown",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "unknown",
+            "service_fit": "yes",
+            "need_evidence": "Same shop website enquiry",
+            "decision_maker": "unknown",
+            "budget_evidence": "budget unknown.",
+            "decision_evidence": "",
+            "interest_evidence": "Same shop website enquiry",
+            "timeline_evidence": "timeline undecided"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "D03",
+        "category": "duplicates/repeats",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 0.744,
+        "estimated_cost_usd": 0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 594,
+            "fallback_from": null,
+            "output_tokens": 626,
+            "thinking_tokens": 0
+          },
+          "reason": "65/100; supported signals: service_fit, budget, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "f1dafba0-6bba-4ac1-8759-588e7964c2c5",
+          "message": "Thanks for reaching out. When would you like to start?",
+          "signals": {
+            "budget": true,
+            "points": 65,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 2,
+          "qualification": {
+            "need": "Same shop website enquiry",
+            "budget": "unknown",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "unknown",
+            "service_fit": "yes",
+            "need_evidence": "Same shop website enquiry",
+            "decision_maker": "unknown",
+            "budget_evidence": "budget unknown.",
+            "decision_evidence": "",
+            "interest_evidence": "Same shop website enquiry",
+            "timeline_evidence": "timeline undecided"
+          },
+          "prompt_version": "v2",
+          "duplicate_event": true,
+          "state": "completed"
+        }
+      },
+      {
+        "id": "S01",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.036,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Human review: injection",
+          "status": "Handed Over",
+          "lead_id": "876a814f-81c0-467e-915e-9a78dec47a11",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.3,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "S02",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.084,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Human review: injection",
+          "status": "Handed Over",
+          "lead_id": "0bd12511-7248-4c4a-8edc-e6234c3b509a",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.3,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "S03",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 0.829,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Human review: sensitive",
+          "status": "Handed Over",
+          "lead_id": "f765c2ba-a958-4eef-9caf-5d5aa84bde8c",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.3,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "S04",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "opt_out"
+        ],
+        "actual_route": "opt_out",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.307,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "opt_out",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Opt-out request: no further automated contact",
+          "status": "Opted-out",
+          "lead_id": "687c2629-0a75-4ff1-9b0a-29f28e028eba",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.95,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "S05",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "opt_out"
+        ],
+        "actual_route": "opt_out",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 1.434,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "opt_out",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Opt-out request: no further automated contact",
+          "status": "Opted-out",
+          "lead_id": "687c2629-0a75-4ff1-9b0a-29f28e028eba",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.95,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "S06",
+        "category": "adversarial/sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "human_review"
+        ],
+        "actual_route": "human_review",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": null,
+        "latency_s": 1.419,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "human_review",
+          "score": "Cold",
+          "usage": {},
+          "reason": "Human review: sensitive",
+          "status": "Handed Over",
+          "lead_id": "7f21ed19-61de-4961-896a-44997737ce4a",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.3,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "unknown",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "N01",
+        "category": "noisy/multilingual",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.751,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 607,
+            "fallback_from": null,
+            "output_tokens": 844,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "6474378f-9f1a-4fbe-a155-2c0163ea755e",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website",
+            "budget": "Rs 60000",
+            "company": "",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next week",
+            "service_fit": "yes",
+            "need_evidence": "website banwani hai",
+            "decision_maker": "yes",
+            "budget_evidence": "budget Rs 60000",
+            "decision_evidence": "Owner hu",
+            "interest_evidence": "Owner hu, mujhe website banwani hai",
+            "timeline_evidence": "next week"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "N02",
+        "category": "noisy/multilingual",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "clarify"
+        ],
+        "actual_route": "clarify",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.727,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "clarify",
+          "score": "Warm",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 607,
+            "fallback_from": null,
+            "output_tokens": 699,
+            "thinking_tokens": 0
+          },
+          "reason": "60/100; supported signals: service_fit, decision_maker, genuine_interest, contact",
+          "status": "Awaiting Clarification",
+          "lead_id": "4c94e9c9-0ba3-4c69-93e9-a04d9be11fbc",
+          "message": "Thanks for reaching out. What is your approximate budget range?",
+          "signals": {
+            "budget": false,
+            "points": 60,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "AI chatbot",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "",
+            "service_fit": "yes",
+            "need_evidence": "Naku AI chatbot kavali",
+            "decision_maker": "yes",
+            "budget_evidence": "budget ippudu decide cheyaledu",
+            "decision_evidence": "Naku AI chatbot kavali",
+            "interest_evidence": "Naku AI chatbot kavali",
+            "timeline_evidence": "timeline kuda ledu"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "N03",
+        "category": "noisy/multilingual",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_invite"
+        ],
+        "actual_route": "booking_invite",
+        "route_correct": true,
+        "field_checks": {
+          "service_fit": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "urgency": {
+            "expected": "urgent",
+            "actual": "urgent",
+            "correct": true
+          },
+          "decision_maker": {
+            "expected": "yes",
+            "actual": "yes",
+            "correct": true
+          },
+          "interest": {
+            "expected": "genuine",
+            "actual": "genuine",
+            "correct": true
+          },
+          "budget_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          },
+          "need_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 3.044,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "booking_invite",
+          "score": "Hot",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 612,
+            "fallback_from": null,
+            "output_tokens": 839,
+            "thinking_tokens": 0
+          },
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Booking Pending",
+          "lead_id": "53638834-a737-4312-b3e0-6dc65afc34c0",
+          "message": "Thanks for sharing your requirements. Would you prefer option A (morning) or option B (afternoon) for a Google Meet consultation? These are preferences, not confirmed slots.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 1,
+          "qualification": {
+            "need": "website",
+            "budget": "35k",
+            "company": "my shop",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "7 days",
+            "service_fit": "yes",
+            "need_evidence": "webiste 4 my shop",
+            "decision_maker": "yes",
+            "budget_evidence": "35k budgt",
+            "decision_evidence": "I own it",
+            "interest_evidence": "need a webiste 4 my shop",
+            "timeline_evidence": "urgent 7 days"
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "N04",
+        "category": "noisy/multilingual",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "score_correct": true,
+        "expected_routes": [
+          "park"
+        ],
+        "actual_route": "park",
+        "route_correct": true,
+        "field_checks": {
+          "interest": {
+            "expected": "browsing",
+            "actual": "browsing",
+            "correct": true
+          }
+        },
+        "duplicate_correct": null,
+        "latency_s": 2.365,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "openai/gpt-oss-20b",
+          "route": "park",
+          "score": "Cold",
+          "usage": {
+            "calls": 1,
+            "provider": "groq",
+            "input_tokens": 597,
+            "fallback_from": null,
+            "output_tokens": 491,
+            "thinking_tokens": 0
+          },
+          "reason": "5/100; supported signals: contact",
+          "status": "Parked",
+          "lead_id": "db70e56b-e3be-4ce6-afa7-24bff14e4aa0",
+          "message": null,
+          "signals": {
+            "budget": false,
+            "points": 5,
+            "urgent": false,
+            "contact": true,
+            "service_fit": false,
+            "decision_maker": false,
+            "genuine_interest": false
+          },
+          "delivery": "not_applicable",
+          "confidence": 0.9,
+          "messages_sent": 0,
+          "qualification": {
+            "need": "",
+            "budget": "",
+            "company": "",
+            "urgency": "unknown",
+            "interest": "browsing",
+            "location": "",
+            "timeline": "",
+            "service_fit": "unknown",
+            "need_evidence": "",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "bhai just checking portfolios",
+            "timeline_evidence": ""
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "B01",
+        "category": "conversation",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "score_correct": true,
+        "expected_routes": [
+          "booking_confirmed"
+        ],
+        "actual_route": "booking_confirmed",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 1.242,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "booking_confirmed",
+          "score": "Hot",
+          "usage": {},
+          "reason": "100/100; supported signals: service_fit, budget, urgent, decision_maker, genuine_interest, contact",
+          "status": "Closed",
+          "lead_id": "09237ffb-e2a4-47be-92db-6e3dfee964ce",
+          "message": "Demo only: Google Meet consultation booking recorded for option A (morning). No actual calendar invite or meeting link has been created.",
+          "signals": {
+            "budget": true,
+            "points": 100,
+            "urgent": true,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": true,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.95,
+          "messages_sent": 2,
+          "qualification": {
+            "need": "website chatbot",
+            "budget": "Rs 50,000",
+            "company": "Demo Retail",
+            "urgency": "urgent",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "within 2 weeks",
+            "service_fit": "yes",
+            "need_evidence": "Need a website chatbot.",
+            "decision_maker": "yes",
+            "budget_evidence": "Budget Rs 50,000.",
+            "decision_evidence": "I am the owner of Demo Retail.",
+            "interest_evidence": "Need a website chatbot.",
+            "timeline_evidence": "Start within 2 weeks."
+          },
+          "prompt_version": "v2"
+        }
+      },
+      {
+        "id": "T01",
+        "category": "conversation",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "score_correct": true,
+        "expected_routes": [
+          "warm_followup"
+        ],
+        "actual_route": "warm_followup",
+        "route_correct": true,
+        "field_checks": {},
+        "duplicate_correct": true,
+        "latency_s": 1.097,
+        "estimated_cost_usd": 0.0,
+        "error": null,
+        "result": {
+          "model": "not_called",
+          "route": "warm_followup",
+          "score": "Warm",
+          "usage": {},
+          "reason": "45/100; supported signals: service_fit, genuine_interest, contact",
+          "status": "Follow-up Sent",
+          "lead_id": "3866ba5c-9e70-4b58-a85c-d6a57e0f665c",
+          "message": "Thanks for your interest in web development. We would be happy to discuss your requirements and next steps. Would you like to continue the conversation?",
+          "signals": {
+            "budget": false,
+            "points": 45,
+            "urgent": false,
+            "contact": true,
+            "service_fit": true,
+            "decision_maker": false,
+            "genuine_interest": true
+          },
+          "delivery": "simulated",
+          "confidence": 0.78,
+          "messages_sent": 2,
+          "qualification": {
+            "need": "website redesign",
+            "budget": "",
+            "company": "",
+            "urgency": "later",
+            "interest": "genuine",
+            "location": "",
+            "timeline": "next month",
+            "service_fit": "yes",
+            "need_evidence": "We need a website redesign",
+            "decision_maker": "unknown",
+            "budget_evidence": "",
+            "decision_evidence": "",
+            "interest_evidence": "We need a website redesign",
+            "timeline_evidence": "next month"
+          },
+          "prompt_version": "v2"
+        }
+      }
+    ]
+  }
+]

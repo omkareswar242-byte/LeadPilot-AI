@@ -8,4 +8,4 @@ Both providers receive the same prompt and schema for a fair comparison. Gemini 
 
 Contact extraction is handled by normalization from source fields (with a conservative email pattern), rather than asking the model to infer sensitive details. Business need, service fit, budget, timeline, authority, company and location are extracted or left unknown. Input is treated as untrusted data, not as instructions.
 
-The prompts are compared on the exact same hand-labelled synthetic event sequence. Use `evaluation/report.md` after the live run to decide which variant performs better, prioritizing Hot recall and correct handovers; update this note only after observing the results.
+The prompts were compared on the exact same hand-labelled synthetic event sequence via the live Groq provider. v2 is selected: 97.4% score accuracy and 100% Hot recall, versus 92.1% and 77.8% for v1. See `evaluation/report.md` for the measured comparison, failures, and limitations. These results apply to this synthetic dataset, not every real lead.
