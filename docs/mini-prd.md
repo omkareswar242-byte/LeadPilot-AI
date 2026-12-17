@@ -26,7 +26,7 @@ A small technology-services company receives potential customer enquiries from I
 1. A new enquiry returns one structured lead result with a source, contact, score, reason, confidence, owner and valid status. A duplicate submission with the same verified identity reuses the same CRM lead. Replayed event IDs have no extra action.
 2. The lead contains evidence-backed qualification; absent critical fields are left unknown. Ask one question at a time up to two, then use conservative scoring after a simulated timeout. Hot results return a consultation preference message and the reply creates a simulated consultation record.
 3. A Warm request receives clarification or follow-up; clearly Cold requests are parked. An adversarial message cannot set its own score. A sensitive request routes to a person; opt-out suppresses further automated messages.
-4. An unavailable model triggers retries, provider fallback and ultimately human handover rather than fabricated output. SQL and delivery failures surface to the error queue; a CRM outage also retains diagnosis in restricted n8n execution history. The user can replay with the same event ID after recovery.
+4. An unavailable model triggers bounded retries, response repair and ultimately human handover rather than fabricated output. SQL and delivery failures surface to the error queue; a CRM outage also retains diagnosis in restricted n8n execution history. The user can replay with the same event ID after recovery.
 
 ## Success metrics and evaluation
 
@@ -47,4 +47,4 @@ Targets are product goals, not achieved claims. Use the repeatable synthetic eva
 - **Incorrect qualification or urgency:** evidence checks, prompt versions, conservative tiers and review lane, measured Hot recall.
 - **Prompt injection and sensitive content:** treat messages as data, deterministic safety checks, model has no action privileges, templates rather than free-form promises.
 - **Privacy and consent:** synthetic-only demo, data minimization, masked app logs, restricted SQL access, explicit opt-out; real deployment requires retention policy and consent review. Platform execution logs require access/retention controls.
-- **Outage, repeated event or delivery failure:** retries and validation, second provider, transactional deduplication, limited messages, error queue and safe replay; no real message sent during simulation.
+- **Outage, repeated event or delivery failure:** retries and validation, conservative human handover, transactional deduplication, limited messages, error queue and safe replay; no real message sent during simulation.

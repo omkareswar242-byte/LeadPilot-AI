@@ -20,11 +20,22 @@ def create_app(webhook_url, webhook_key, opener=None, supabase_url=None, supabas
     read_crm = crm_opener or urllib.request.urlopen
     ui = Path(__file__).with_name('dashboard.html')
 
+    class CRMReadError(Exception):
+        pass
+
     def crm_rows(table, fields, order='created_at.desc', limit=250):
         params=urlencode({'select':fields,'order':order,'limit':limit})
         call=urllib.request.Request(f'{supabase_url.rstrip("/")}/rest/v1/{table}?{params}', headers={'apikey':supabase_key,'Accept':'application/json'})
-        with read_crm(call,timeout=15) as response:
-            rows=json.load(response)
+        try:
+            with read_crm(call,timeout=15) as response:
+                rows=json.load(response)
+        except urllib.error.HTTPError as error:
+            hint = 'Check the Supabase server-side secret and service_role table grants.' if error.code in (401,403) else 'Check the project URL, SQL schema and service status.'
+            message = f'CRM read failed for {table} (HTTP {error.code}). {hint}'
+            error.close()
+            raise CRMReadError(message) from None
+        except (urllib.error.URLError, TimeoutError):
+            raise CRMReadError(f'Network error reading {table}. Check the Supabase project connection.') from None
         if not isinstance(rows,list):raise ValueError('Invalid CRM response')
         return rows
 
@@ -45,8 +56,10 @@ def create_app(webhook_url, webhook_key, opener=None, supabase_url=None, supabas
             consultations=crm_rows('consultations','id,lead_id,platform,slot_preference,status,created_at',limit=100)
             errors=crm_rows('error_queue','id,event_key,stage,error_message,retryable,resolved,created_at',limit=100)
             return jsonify(mode='crm',connected=True,leads=rows,activity=activity,actions=actions,consultations=consultations,errors=errors,limit=250)
-        except (urllib.error.URLError,TimeoutError,ValueError,KeyError,TypeError):
-            return jsonify(mode='session',connected=False,error='CRM could not be read. Check the Supabase project URL and server-side key.',leads=[],activity=[],actions=[],consultations=[],errors=[])
+        except CRMReadError as error:
+            return jsonify(mode='session',connected=False,error=str(error),leads=[],activity=[],actions=[],consultations=[],errors=[])
+        except (ValueError,KeyError,TypeError):
+            return jsonify(mode='session',connected=False,error='CRM returned an unexpected response. Check the project schema.',leads=[],activity=[],actions=[],consultations=[],errors=[])
 
     @app.get('/api/evaluation')
     def evaluation():

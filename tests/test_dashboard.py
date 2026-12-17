@@ -60,4 +60,15 @@ class DashboardTest(unittest.TestCase):
             self.assertNotIn(secret.encode(),result.data)
 
 
+    def test_crm_http_error_is_diagnostic_without_secret(self):
+        import urllib.error
+        def failed_crm(call, timeout):
+            raise urllib.error.HTTPError(call.full_url, 403, 'Forbidden', {}, None)
+        client = create_app(self.url, self.key, self.opener, 'https://demo.supabase.co', 'offline-crm-secret', failed_crm).test_client()
+        result = client.get('/api/workspace')
+        self.assertFalse(result.json['connected'])
+        self.assertIn('leads (HTTP 403)',result.json['error'])
+        self.assertNotIn(b'offline-crm-secret',result.data)
+
+
 if __name__=='__main__':unittest.main()

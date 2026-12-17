@@ -147,6 +147,7 @@ Use zero prices only when testing on a verified free tier; otherwise supply the 
 - [Mini PRD](docs/mini-prd.md)
 - [Reflection](docs/reflection.md)
 - [Demo recording guide](docs/demo-script.md)
+- [Final live smoke verification](docs/final-verification.md)
 
 ## Optional local CRM workspace
 
