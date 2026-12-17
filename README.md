@@ -32,7 +32,7 @@ The full diagram, including error branches, is in [docs/workflow-diagram.md](doc
 - **Gemini and Groq GPT-OSS 20B:** interchangeable structured extraction. Gemini was initially used successfully but later returned HTTP 503 due to demand; Groq is the available alternative. `auto` mode tries Gemini first, then Groq. `groq` mode uses Groq directly during provider outages.
 - **Supabase PostgreSQL:** SQL database with transactional RPC functions, unique event/identity keys, role-restricted access, and a visible CRM table editor.
 - **JavaScript Code nodes:** deterministic validation, scoring and routing. The LLM never controls status, score or outbound message content.
-- **Python:** standard-library repeatable evaluation and optional local demo interface. No extra framework is required.
+- **Python:** standard-library repeatable evaluation; Flask provides the optional dashboard's lightweight server-side API proxy.
 
 ## Project files
 
@@ -46,7 +46,7 @@ The full diagram, including error branches, is in [docs/workflow-diagram.md](doc
 | `prompts/` | Versioned prompts, JSON Schema and notes |
 | `evaluation/dataset.py`, `evaluation/run.py` | Hand-labelled synthetic cases and live evaluation harness |
 | `evaluation/results.json`, `evaluation/report.md` | Actual evaluation outputs, generated only after running the harness |
-| `demo_server.py`, `dashboard.html` | Optional local simulator dashboard; webhook secret remains on the server |
+| `app.py`, `dashboard.html`, `requirements.txt` | Flask simulator dashboard; webhook secret remains on the server |
 | `docs/` | Architecture, rubric, mini PRD, reflection and demo guide |
 
 ## Setup from scratch
@@ -117,6 +117,15 @@ Resend the same `event_id` and source to test idempotency. Use the same normaliz
 
 ## Testing and evaluation
 
+**Measured result (38 synthetic events per variant, Groq GPT-OSS 20B):**
+
+| Prompt | Score accuracy | Hot recall | Routing accuracy | Extraction checks | Duplicate correctness | Mean response latency |
+|---|---:|---:|---:|---:|---:|---:|
+| v1 | 92.1% | 77.8% | 92.1% | 95.4% | 100% | 2.06 s |
+| **v2 (selected)** | **97.4%** | **100%** | **94.7%** | **95.4%** | **100%** | **2.06 s** |
+
+The [evaluation report](evaluation/report.md) contains the measured confusion matrices, class metrics, cost estimate, and failure analysis. Results are synthetic-event measurements, not production guarantees.
+
 Run local logic checks (Node.js, no packages):
 
 ```sh
@@ -143,11 +152,12 @@ Use zero prices only when testing on a verified free tier; otherwise supply the 
 
 ## Optional local dashboard
 
-For a 3–5 minute demo, start the local simulator from the project directory with the same production webhook and private key as the evaluation. The server prompts for missing values; it never exposes the key to client-side JavaScript.
+For a 3–5 minute demo, start the Flask simulator from the project directory with the same production webhook and private key as the evaluation. The server prompts for missing values; it never exposes the key to client-side JavaScript.
 
 ```powershell
 $env:LEADPILOT_WEBHOOK_URL = 'https://YOUR_N8N_INSTANCE/webhook/leadpilot-v2'
-python demo_server.py
+python -m pip install -r requirements.txt
+python app.py
 ```
 
 Open `http://127.0.0.1:8787` in your browser. Use the included Hot, Warm, Cold and injection examples, then choose A/B on a Hot result or replay the last event. Session history is local to the page; Supabase verifies persisted CRM records. Keep the server bound to localhost, and do not use actual personal data.
