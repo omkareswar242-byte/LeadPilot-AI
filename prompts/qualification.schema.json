@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "need": {"type":"string"},
+    "service_fit": {"type":"string","enum":["yes","no","unknown"]},
+    "budget": {"type":"string"},
+    "timeline": {"type":"string"},
+    "urgency": {"type":"string","enum":["urgent","later","unknown"]},
+    "decision_maker": {"type":"string","enum":["yes","no","unknown"]},
+    "company": {"type":"string"},
+    "location": {"type":"string"},
+    "interest": {"type":"string","enum":["genuine","browsing","out_of_scope","unknown"]},
+    "need_evidence": {"type":"string"},
+    "budget_evidence": {"type":"string"},
+    "timeline_evidence": {"type":"string"},
+    "decision_evidence": {"type":"string"},
+    "interest_evidence": {"type":"string"}
+  },
+  "required":["need","service_fit","budget","timeline","urgency","decision_maker","company","location","interest","need_evidence","budget_evidence","timeline_evidence","decision_evidence","interest_evidence"]
+}
