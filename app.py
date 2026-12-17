@@ -8,16 +8,56 @@ import os
 import urllib.error
 import urllib.request
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 from flask import Flask, jsonify, request, send_file
 
 
-def create_app(webhook_url, webhook_key, opener=None):
+def create_app(webhook_url, webhook_key, opener=None, supabase_url=None, supabase_key=None, crm_opener=None):
     app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=20_000, TRUSTED_HOSTS=['localhost', '127.0.0.1'])
     send_request = opener or urllib.request.urlopen
+    read_crm = crm_opener or urllib.request.urlopen
     ui = Path(__file__).with_name('dashboard.html')
+
+    def crm_rows(table, fields, order='created_at.desc', limit=250):
+        params=urlencode({'select':fields,'order':order,'limit':limit})
+        call=urllib.request.Request(f'{supabase_url.rstrip("/")}/rest/v1/{table}?{params}', headers={'apikey':supabase_key,'Accept':'application/json'})
+        with read_crm(call,timeout=15) as response:
+            rows=json.load(response)
+        if not isinstance(rows,list):raise ValueError('Invalid CRM response')
+        return rows
+
+    @app.get('/api/workspace')
+    def workspace():
+        """Optional read-only CRM projection; no service key or raw log input leaves Flask."""
+        if not supabase_url or not supabase_key:
+            return jsonify(mode='session',connected=False,leads=[],activity=[],actions=[],consultations=[],errors=[])
+        try:
+            rows=crm_rows('leads','id,name,email,phone,instagram_id,sources,company,location,qualification,score,reason,confidence,signals,owner,status,opted_out,messages_sent,clarification_count,created_at,updated_at','updated_at.desc')
+            for row in rows:
+                email=row.pop('email',None)
+                phone=row.pop('phone',None)
+                instagram=row.pop('instagram_id',None)
+                row['contact']=email[:1]+'***@'+email.split('@')[-1] if email else ('***'+phone[-4:] if phone else ('Instagram identity' if instagram else 'No contact'))
+            activity=crm_rows('activity_log','id,lead_id,event_type,event_key,created_at',limit=100)
+            actions=crm_rows('action_log','id,lead_id,event_key,action,message,delivery_status,created_at',limit=100)
+            consultations=crm_rows('consultations','id,lead_id,platform,slot_preference,status,created_at',limit=100)
+            errors=crm_rows('error_queue','id,event_key,stage,error_message,retryable,resolved,created_at',limit=100)
+            return jsonify(mode='crm',connected=True,leads=rows,activity=activity,actions=actions,consultations=consultations,errors=errors,limit=250)
+        except (urllib.error.URLError,TimeoutError,ValueError,KeyError,TypeError):
+            return jsonify(mode='session',connected=False,error='CRM could not be read. Check the Supabase project URL and server-side key.',leads=[],activity=[],actions=[],consultations=[],errors=[])
+
+    @app.get('/api/evaluation')
+    def evaluation():
+        """Expose measured aggregate results, not private request headers."""
+        result_file=Path(__file__).with_name('evaluation')/'results.json'
+        if not result_file.exists():return jsonify(available=False,variants=[])
+        try:
+            runs=json.loads(result_file.read_text(encoding='utf-8'))
+            return jsonify(available=True,variants=[run['summary'] for run in runs])
+        except (OSError,ValueError,KeyError,TypeError):
+            return jsonify(available=False,variants=[])
 
     @app.get('/')
     def dashboard():
@@ -62,8 +102,16 @@ def main():
     key = os.environ.get('LEADPILOT_WEBHOOK_KEY') or getpass.getpass('Webhook secret (hidden): ')
     if not key:
         raise SystemExit('Webhook secret is required.')
+    supabase_url=os.environ.get('SUPABASE_URL','').strip()
+    supabase_key=os.environ.get('SUPABASE_SECRET_KEY','')
+    if supabase_url:
+        crm=urlsplit(supabase_url)
+        if crm.scheme!='https' or not crm.hostname or not crm.hostname.endswith('.supabase.co') or crm.path not in ('','/'):
+            raise SystemExit('SUPABASE_URL must be the HTTPS Supabase project URL.')
+        if not supabase_key:
+            supabase_key=getpass.getpass('Supabase secret key for read-only CRM dashboard (hidden): ')
     print('LeadPilot Flask dashboard: http://127.0.0.1:8787', flush=True)
-    create_app(url, key).run(host='127.0.0.1', port=8787, debug=False)
+    create_app(url,key,supabase_url=supabase_url,supabase_key=supabase_key).run(host='127.0.0.1',port=8787,debug=False)
 
 
 if __name__ == '__main__':

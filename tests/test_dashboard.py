@@ -31,4 +31,33 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(json.loads(outgoing.data),payload)
 
 
+    def test_workspace_and_evaluation(self):
+        workspace = self.client.get('/api/workspace')
+        self.assertEqual(workspace.json['mode'], 'session')
+        self.assertFalse(workspace.json['connected'])
+        self.assertEqual(workspace.json['leads'], [])
+        evaluation = self.client.get('/api/evaluation')
+        self.assertEqual(evaluation.status_code, 200)
+        self.assertTrue(evaluation.json['available'])
+        self.assertEqual({v['variant'] for v in evaluation.json['variants']}, {'v1','v2'})
+        for asset in ('/static/dashboard.css','/static/dashboard.js'):
+            with self.client.get(asset) as response:
+                self.assertEqual(response.status_code, 200)
+                self.assertNotIn(self.key.encode(), response.data)
+
+    def test_crm_read_projection_masks_contacts(self):
+        crm_key = 'offline-crm-secret'
+        def mock_crm(call, timeout):
+            self.assertEqual(call.get_method(), 'GET')
+            self.assertEqual(call.get_header('Apikey'), crm_key)
+            data = [{'id':'synthetic-id','email':'demo@example.test','phone':'1234567890','instagram_id':'private-id','score':'Hot','status':'Booking Pending'}] if '/leads?' in call.full_url else []
+            return io.BytesIO(json.dumps(data).encode())
+        client = create_app(self.url, self.key, self.opener, 'https://demo.supabase.co', crm_key, mock_crm).test_client()
+        result = client.get('/api/workspace')
+        self.assertTrue(result.json['connected'])
+        self.assertEqual(result.json['leads'][0]['contact'], 'd***@example.test')
+        for secret in (crm_key, self.key, 'demo@example.test','1234567890','private-id'):
+            self.assertNotIn(secret.encode(),result.data)
+
+
 if __name__=='__main__':unittest.main()

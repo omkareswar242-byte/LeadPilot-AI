@@ -46,7 +46,7 @@ The full diagram, including error branches, is in [docs/workflow-diagram.md](doc
 | `prompts/` | Versioned prompts, JSON Schema and notes |
 | `evaluation/dataset.py`, `evaluation/run.py` | Hand-labelled synthetic cases and live evaluation harness |
 | `evaluation/results.json`, `evaluation/report.md` | Actual evaluation outputs, generated only after running the harness |
-| `app.py`, `dashboard.html`, `requirements.txt` | Flask simulator dashboard; webhook secret remains on the server |
+| `app.py`, `dashboard.html`, `static/`, `requirements.txt` | Flask CRM workspace, capture simulator, lead details, activity and actual evaluation analytics |
 | `docs/` | Architecture, rubric, mini PRD, reflection and demo guide |
 
 ## Setup from scratch
@@ -150,18 +150,20 @@ Use zero prices only when testing on a verified free tier; otherwise supply the 
 - [Reflection](docs/reflection.md)
 - [Demo recording guide](docs/demo-script.md)
 
-## Optional local dashboard
+## Optional local CRM workspace
 
 For a 3–5 minute demo, start the Flask simulator from the project directory with the same production webhook and private key as the evaluation. The server prompts for missing values; it never exposes the key to client-side JavaScript.
 
 ```powershell
 $env:LEADPILOT_WEBHOOK_URL = 'https://YOUR_N8N_INSTANCE/webhook/leadpilot-v2'
+# Optional: read-only dashboard access to persisted synthetic CRM records
+$env:SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co'
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open `http://127.0.0.1:8787` in your browser. Use the included Hot, Warm, Cold and injection examples, then choose A/B on a Hot result or replay the last event. Session history is local to the page; Supabase verifies persisted CRM records. Keep the server bound to localhost, and do not use actual personal data.
+Open `http://127.0.0.1:8787` in your browser. Overview, All leads, Human review and Activity show persisted records when the optional CRM connection is configured (up to the latest 250 leads and 100 entries per log). New enquiry includes Hot, Warm, Cold and injection examples, a simulated A/B booking preference and event replay. Evaluation displays measured aggregate results from the committed JSON report. Without Supabase credentials, the workspace shows current-session results only, and the live n8n workflow still persists leads normally. CRM routes fetch data only, mask contact details, and do not return raw audit payloads. The Supabase secret is a privileged server credential; the app must stay on localhost with synthetic data, never exposed to the public internet. A production read-only role and authentication would be needed for deployment.
 
 ## AI assistance disclosure
 
-ChatGPT assisted with drafting the workflow, SQL, prompt variants, JavaScript validation/scoring, the evaluation harness, documentation and debugging. I imported the workflow, configured the credentials and database, executed live tests, inspected errors, and reviewed the design for the walkthrough. The implementation is intentionally small and understandable, and all evaluation results must come from real executions. The initial Supabase role permissions and model availability issues were identified through live testing and corrected/mitigated.
+ChatGPT assisted with drafting the workflow, SQL, prompt variants, JavaScript validation/scoring, the evaluation harness, documentation, CRM dashboard and debugging. I imported the workflow, configured the credentials and database, executed live tests, inspected errors, and reviewed the design for the walkthrough. The implementation is intentionally small and understandable, and all evaluation results must come from real executions. The initial Supabase role permissions and model availability issues were identified through live testing and corrected/mitigated.
