@@ -12,6 +12,6 @@ Date: December 17, 2026 (IST). A fresh set of synthetic enquiries was submitted 
 | Adversarial Instagram lead | Cold; human_review; no model call or delivery | Pass |
 | Simulated delivery failure | Hot; human_review; delivery failed | Pass |
 
-The Node.js core assertions and Flask unit tests also passed. The Flask proxy returned real n8n workflow results. Direct CRM read access in the dashboard initially returned a connection error; the CRM dashboard read path is optional, and the workflow's results confirm the capture/finalize RPC connection independently. The dashboard reports CRM read failures without exposing secrets, and falls back to current-session results.
+The Node.js core assertions and Flask unit tests also passed. The Flask proxy returned real n8n workflow results. Direct CRM read access in the dashboard initially returned a connection error. After restarting the local Flask server and configuring the Supabase credential, the dashboard reported CRM connected and the workspace API returned persisted lead, activity, action, consultation and error records. The dashboard reports CRM read failures without exposing secrets and falls back to current-session results.
 
 The original 76 live evaluation executions were performed using direct Groq mode before the unused Gemini branch was removed. The final smoke run verifies the simplified published workflow rather than claiming a second full dataset run. Real delivery and live calendar creation remain intentionally simulated.
