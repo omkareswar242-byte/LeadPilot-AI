@@ -4,7 +4,7 @@ Use only synthetic data; hide the webhook secret, API-key screens and browser pe
 
 | Time | What to show | What to say |
 |---|---|---|
-| 0:00–0:25 | n8n workflow zoomed out, then key stages | “LeadPilot AI normalizes website and Instagram payloads, qualifies with an LLM, stores the CRM record and routes by deterministic scoring. Gemini is the primary option and Groq can be used as a backup or direct provider.” |
+| 0:00–0:25 | n8n workflow zoomed out, then key stages | “LeadPilot AI normalizes website and Instagram payloads, qualifies with an LLM, stores the CRM record and routes by deterministic scoring. Groq GPT-OSS 20B extracts grounded fields; invalid output is repaired, and exhausted attempts are assigned to human review.” |
 | 0:25–1:15 | Hot website event with clear budget, need, deadline and founder. Return Hot and consultation preference message. Submit option A or B as a new event for the same contact. Show simulated consultation row. | “The AI extracts facts; code calculates the score. This logs a Google Meet booking preference, not a real calendar invite.” |
 | 1:15–1:55 | Warm enquiry: “We need an ecommerce website, budget ₹30,000, planning in 6 months.” Show Warm and follow-up. | “Missing urgency or authority keeps the lead Warm and starts a low-risk follow-up.” |
 | 1:55–2:25 | Cold enquiry: “I'm a student looking for a free tutorial, not buying anything.” | “Clearly non-buying enquiries are parked instead of spamming them.” |

@@ -16,18 +16,10 @@ flowchart TD
   D -->|Yes| OLD[Return previous result; no new action]
   D -->|New| SAFE{Safety bypass or continuation?}
   SAFE -->|Opt-out, sensitive, injection, existing handover, slot reply, timeout| B[Skip model / use stored evidence]
-  SAFE -->|Normal| MODE{Provider mode}
-  MODE -->|auto| GEM[Gemini fact extraction]
-  GEM --> GV{Schema and evidence valid?}
-  GV -->|No| GREP[Repair and retry]
-  GREP --> GRV{Valid retry?}
-  GRV -->|No| GROQ[Groq strict schema extraction]
-  MODE -->|groq| GROQ
+  SAFE -->|Normal| GROQ[Groq strict schema extraction]
   GROQ --> GQV{Schema and evidence valid?}
-  GQV -->|No| GQR[Repair and retry; fallback error if exhausted]
-  GV -->|Yes| SCORE[Deterministic scoring and routing]
-  GRV -->|Yes| SCORE
-  GQV -->|Yes| SCORE
+  GQV -->|No| GQR[Repair and retry; human review if exhausted]
+  GQV -->|Yes| SCORE[Deterministic scoring and routing]
   GQR --> SCORE
   B --> SCORE
   SCORE --> HOT[Hot: invite or simulated booking choice]

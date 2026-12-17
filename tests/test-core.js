@@ -17,7 +17,11 @@ assert.equal(decide(event,{lead},empty(),{model_error:'timeout'}).route,'human_r
 assert.throws(()=>validateQualification({need:'chatbot'},event.model_text));
 assert.equal(validateQualification({...empty(),budget:'1000000',budget_evidence:'invented'},event.model_text).budget,'');
 assert.throws(()=>normalize({source:'website'}));
-const workflow=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../workflows/leadpilot.json')));
+const workflow=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../workflows/leadpilot-resilient.json')));
+assert(!/gemini/i.test(JSON.stringify(workflow)));
+assert.equal(workflow.nodes.filter(n=>n.parameters.url==='https://api.groq.com/openai/v1/chat/completions').length,2);
+assert.equal(workflow.connections['Needs AI Qualification?'].main[0][0].node,'Prepare Groq Request');
+assert.equal(workflow.connections['Validate Groq Retry'].main[0][0].node,'Score and Route');
 const names=new Set(workflow.nodes.map(n=>n.name));for(const n of workflow.nodes)if(n.type.endsWith('.code'))new Function(n.parameters.jsCode);
 for(const [from,branches] of Object.entries(workflow.connections)){assert(names.has(from));for(const branch of branches.main)for(const edge of branch)assert(names.has(edge.node));}
 console.log('Core unit checks PASS: normalization, evidence, scoring, booking, clarification, safety, fallback, workflow syntax and links. Cloud integrations not tested.');

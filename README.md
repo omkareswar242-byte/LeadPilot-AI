@@ -11,9 +11,9 @@ flowchart LR
   N --> C[(Supabase: capture and deduplicate)]
   C --> E{Repeated event or safety case?}
   E -->|Duplicate| R[Return existing result]
-  E -->|Normal| L[Gemini or Groq extraction]
+  E -->|Normal| L[Groq extraction]
   L --> V{Schema and evidence valid?}
-  V -->|Retry / repair / failover| L
+  V -->|Retry / repair| L
   V -->|Valid or exhausted| S[Rule-based scoring and confidence]
   E -->|Safety / no AI required| S
   S --> A[Route and enforce status]
@@ -29,7 +29,7 @@ The full diagram, including error branches, is in [docs/workflow-diagram.md](doc
 ## Why this stack?
 
 - **n8n:** visual orchestration, webhook handling, HTTP calls, branching and retries; clear enough to present in a walkthrough.
-- **Gemini and Groq GPT-OSS 20B:** interchangeable structured extraction. Gemini was initially used successfully but later returned HTTP 503 due to demand; Groq is the available alternative. `auto` mode tries Gemini first, then Groq. `groq` mode uses Groq directly during provider outages.
+- **Groq GPT-OSS 20B:** strict schema extraction, rapid responses, and the model used for both measured prompt variants. Gemini was tried earlier but returned HTTP 503 during testing; the final workflow uses Groq only, with bounded retry/repair and human handover on failure.
 - **Supabase PostgreSQL:** SQL database with transactional RPC functions, unique event/identity keys, role-restricted access, and a visible CRM table editor.
 - **JavaScript Code nodes:** deterministic validation, scoring and routing. The LLM never controls status, score or outbound message content.
 - **Python:** standard-library repeatable evaluation; Flask provides the optional dashboard's lightweight server-side API proxy.
@@ -38,11 +38,10 @@ The full diagram, including error branches, is in [docs/workflow-diagram.md](doc
 
 | File | Purpose |
 |---|---|
-| `workflows/leadpilot-resilient.json` | Importable workflow, Gemini plus Groq; no credentials or pinned executions |
-| `workflows/leadpilot.json` | Original Gemini-only workflow |
+| `workflows/leadpilot-resilient.json` | Importable Groq-only workflow; no credentials or pinned executions |
 | `database/schema.sql` | Tables, status rules, transactional RPCs, RLS and role grants |
 | `src/normalize.js`, `src/decision.js` | Core logic; included in the generated n8n code nodes |
-| `src/build-workflow.js`, `src/add-groq.js` | Rebuild workflow exports from the source and prompts |
+| `src/build-workflow.js` | Rebuild the workflow export from the source and prompts |
 | `prompts/` | Versioned prompts, JSON Schema and notes |
 | `evaluation/dataset.py`, `evaluation/run.py` | Hand-labelled synthetic cases and live evaluation harness |
 | `evaluation/results.json`, `evaluation/report.md` | Actual evaluation outputs, generated only after running the harness |
@@ -53,18 +52,17 @@ The full diagram, including error branches, is in [docs/workflow-diagram.md](doc
 
 1. Create a Supabase project. Open **SQL Editor**, run the whole `database/schema.sql`, and verify seven tables appear in Table Editor. This schema is intended for a dedicated synthetic-data project. Its RPCs need explicit `service_role` grants; row-level security is enabled and anonymous/authenticated roles are not given RPC access.
 2. Create an n8n account or use a self-hosted instance. In a *new* workflow, import `workflows/leadpilot-resilient.json`.
-3. Open **Project Settings**. Set `supabase_url` to your project URL (`https://PROJECT_REF.supabase.co`), set `gemini_model` to a Gemini model available in your account, and choose `llm_provider=groq` during a Gemini outage or `auto` for Gemini-first failover. `groq_model` defaults to `openai/gpt-oss-20b`. Keep **Include Other Input Fields** enabled.
+3. Open **Project Settings**. Set `supabase_url` to your project URL (`https://PROJECT_REF.supabase.co`), keep `groq_model` as `openai/gpt-oss-20b` (the model used for evaluation). Keep **Include Other Input Fields** enabled.
 4. Configure credentials inside n8n; never place their values in nodes, Git, sample payloads or screenshots:
 
    | Credential type | Fields | Nodes |
    |---|---|---|
    | Header Auth (webhook) | `X-LeadPilot-Key`: your unique random secret | Capture Webhook |
    | Custom Auth (Supabase) | JSON: `{"headers":{"apikey":"YOUR_SUPABASE_SECRET_KEY"}}` | Store Capture and Deduplicate, Save Decision and Log Action, Record Error Queue |
-   | Header Auth (Gemini) | `x-goog-api-key`: Gemini API key | Gemini Qualification, Retry Gemini Qualification |
    | Header Auth (Groq) | `Authorization`: `Bearer YOUR_GROQ_API_KEY` | Groq Qualification, Retry Groq Qualification |
 
-   Use the new Supabase server-side secret key (`sb_secret_...`) with the `apikey` header. Restrict credentials to their service domains where possible. The webhook secret must not be the Gemini or Groq key. Do not enable public/anonymous CRM writes.
-5. Publish the new workflow. Open Capture Webhook and copy the **production URL**, ending `/webhook/leadpilot-v2`. Use the test URL only while the editor is listening for a test event. Unpin any test execution before exporting or publishing.
+   Use the new Supabase server-side secret key (`sb_secret_...`) with the `apikey` header. Restrict credentials to their service domains where possible. The webhook secret must not be the Groq key. Do not enable public/anonymous CRM writes.
+5. Publish the new workflow (unpublish any previous workflow using the same path first). Open Capture Webhook and copy the **production URL**, ending `/webhook/leadpilot-v2`. Use the test URL only while the editor is listening for a test event. Unpin any test execution before exporting or publishing.
 
 ### Test a website lead
 
@@ -100,7 +98,7 @@ Resend the same `event_id` and source to test idempotency. Use the same normaliz
 
 1. Normalize the two request formats into one CRM record; extract contact from explicit form fields and email patterns, mask contact information in the AI message and audit input, and check opt-out, sensitive language and common injection patterns.
 2. PostgreSQL atomically captures one event per `(source,event_id)`. Stable email, Indian phone and Instagram ID are identity keys. Multiple conflicting identities are sent to human review instead of silently merging unrelated customers.
-3. Gemini or Groq extracts business facts with a versioned prompt and JSON Schema. n8n validates the object, enum values and source evidence, repairs malformed output, and optionally fails over to another provider.
+3. Groq extracts business facts with a versioned prompt and JSON Schema. n8n validates the object, enum values and source evidence, repairs malformed output, and routes exhausted attempts to a human.
 4. Deterministic scoring calculates weighted signals, confidence and approved message templates. Missing evidence remains unknown. The database enforces status transitions and rechecks opt-out and message count before logging an action.
 5. A Hot lead gets a booking preference conversation; Warm gets clarification or follow-up; Cold is parked; a missing contact, uncertain result, complaint, opt-out and injection attempt are handled conservatively. Opted-out leads receive no messages. Existing handovers stay with a human.
 6. Each event stores a masked input, qualification and scoring result, model/prompt metadata, state, owner, timestamps and activity/action histories. Unavailable providers or delivery simulation failures are logged in an error queue. CRM outages can prevent writing that queue, so n8n execution history retains the failed operation and the same event ID can be replayed safely after recovery.
@@ -124,7 +122,7 @@ Resend the same `event_id` and source to test idempotency. Use the same normaliz
 | v1 | 92.1% | 77.8% | 92.1% | 95.4% | 100% | 2.06 s |
 | **v2 (selected)** | **97.4%** | **100%** | **94.7%** | **95.4%** | **100%** | **2.06 s** |
 
-The [evaluation report](evaluation/report.md) contains the measured confusion matrices, class metrics, cost estimate, and failure analysis. Results are synthetic-event measurements, not production guarantees.
+The [evaluation report](evaluation/report.md) contains the measured confusion matrices, class metrics, cost estimate, and failure analysis. Results are synthetic-event measurements, not production guarantees. They were measured with the earlier workflow configured for direct Groq; the final workflow removes the unused Gemini branch while retaining the same Groq extraction and scoring logic. Re-run the harness on the final published workflow to verify it independently.
 
 Run local logic checks (Node.js, no packages):
 
