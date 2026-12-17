@@ -8,4 +8,4 @@ venv/
 node_modules/
 *.log
 configured-*.json
-LeadPilot-Resilient.json
+/LeadPilot-Resilient.json
