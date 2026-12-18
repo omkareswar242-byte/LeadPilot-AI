@@ -71,4 +71,59 @@ class DashboardTest(unittest.TestCase):
         self.assertNotIn(b'offline-crm-secret',result.data)
 
 
+    def test_hosted_public_demo_isolates_identity_and_hides_crm(self):
+        from hosted_demo import SCENARIOS
+        host = 'leadpilot.onrender.com'
+        url = f'https://{host}'
+        # Even if local CRM credentials were mistakenly configured, hosted mode cannot read them.
+        mock_crm = Mock(side_effect=AssertionError('CRM must not be queried'))
+        opener = Mock(side_effect=lambda *a, **k: io.BytesIO(b'{"score":"Hot","route":"booking_invite"}'))
+        app = create_app(self.url,self.key,opener,'https://demo.supabase.co','private-key',mock_crm,hosted_host=host)
+        client = app.test_client()
+        headers = {'Origin': url}
+        self.assertEqual(client.get('/healthz',base_url=url).status_code, 200)
+        workspace = client.get('/api/workspace',base_url=url)
+        self.assertTrue(workspace.json['hosted'])
+        self.assertFalse(workspace.json['connected'])
+        mock_crm.assert_not_called()
+        payload = {'source':'website','event_id':'test-event','form':{'message':SCENARIOS['hot'][1],'email':'hot-demo@example.test','name':'not-used','phone':'not-used'}}
+        self.assertEqual(client.post('/api/lead',json=payload,base_url=url).status_code, 403)
+        invalid = {**payload, 'form':{**payload['form'],'email':'real@example.com'}}
+        self.assertEqual(client.post('/api/lead',json=invalid,base_url=url,headers=headers).status_code,400)
+        invalid = {**payload, 'form':{**payload['form'],'message':'custom message'}}
+        self.assertEqual(client.post('/api/lead',json=invalid,base_url=url,headers=headers).status_code,400)
+        opener.assert_not_called()
+        first = client.post('/api/lead',json=payload,base_url=url,headers=headers)
+        self.assertEqual(first.status_code,200)
+        self.assertNotIn(self.key.encode(),first.data)
+        scoped = json.loads(opener.call_args.args[0].data)
+        self.assertNotEqual(scoped['event_id'],payload['event_id'])
+        self.assertNotEqual(scoped['form']['email'],payload['form']['email'])
+        self.assertNotIn('not-used',json.dumps(scoped))
+        # Replay and booking reply use the same isolated identity; another browser gets a different one.
+        client.post('/api/lead',json=payload,base_url=url,headers=headers)
+        self.assertEqual(json.loads(opener.call_args.args[0].data),scoped)
+        booking = {**payload,'event_id':'booking-event','slot_choice':'A','form':{**payload['form'],'message':'I choose option A.'}}
+        client.post('/api/lead',json=booking,base_url=url,headers=headers)
+        booked = json.loads(opener.call_args.args[0].data)
+        self.assertEqual(booked['form']['email'],scoped['form']['email'])
+        self.assertEqual(booked['slot_choice'],'A')
+        second = app.test_client()
+        second.post('/api/lead',json=payload,base_url=url,headers=headers)
+        self.assertNotEqual(json.loads(opener.call_args.args[0].data)['form']['email'],scoped['form']['email'])
+        for _ in range(9):
+            self.assertEqual(client.post('/api/lead',json=payload,base_url=url,headers=headers).status_code,200)
+        self.assertEqual(client.post('/api/lead',json=payload,base_url=url,headers=headers).status_code,429)
+
+    def test_demo_global_rate_limit(self):
+        from hosted_demo import DemoLimiter
+        limiter = DemoLimiter(per_session=2,total=3,window_s=10)
+        self.assertTrue(limiter.allow('a',now=1))
+        self.assertTrue(limiter.allow('a',now=2))
+        self.assertFalse(limiter.allow('a',now=3))
+        self.assertTrue(limiter.allow('b',now=4))
+        self.assertFalse(limiter.allow('c',now=5))
+        self.assertTrue(limiter.allow('c',now=15))
+
+
 if __name__=='__main__':unittest.main()

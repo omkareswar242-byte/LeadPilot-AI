@@ -163,6 +163,24 @@ python app.py
 
 Open `http://127.0.0.1:8787` in your browser. Overview, All leads, Human review and Activity show persisted records when the optional CRM connection is configured (up to the latest 250 leads and 100 entries per log). New enquiry includes Hot, Warm, Cold and injection examples, a simulated A/B booking preference and event replay. Evaluation displays measured aggregate results from the committed JSON report. Without Supabase credentials, the workspace shows current-session results only, and the live n8n workflow still persists leads normally. CRM routes fetch data only, mask contact details, and do not return raw audit payloads. The Supabase secret is a privileged server credential; the app must stay on localhost with synthetic data, never exposed to the public internet. A production read-only role and authentication would be needed for deployment.
 
+## Public Render deployment
+
+The hosted URL is a limited, live synthetic demo instead of an unrestricted public CRM. It displays the measured evaluation results and browser-session lead records. Use the four quick-demo scenarios (Hot, Warm, Cold, Injection); Hot booking preferences and exact event replay work too. The n8n workflow still writes to Supabase. The public app does not read existing CRM data, accept arbitrary/custom messages, reuse submitted contacts, or receive the Groq/Supabase secrets. Custom enquiries and the full CRM are available in the local app.
+
+1. Create a Render Web Service from this public GitHub repository, branch `main`, with Python runtime and Free instance for the assessment demo.
+2. Build command: `pip install -r requirements.txt`
+3. Start command: `gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 180 'app:create_render_app()'`
+4. Enter these server-side environment variables in Render (not in GitHub or client code):
+
+   | Name | Value |
+   |---|---|
+   | `LEADPILOT_WEBHOOK_URL` | Your published HTTPS n8n webhook |
+   | `LEADPILOT_WEBHOOK_KEY` | Your existing private webhook header value |
+
+5. Health check path: `/healthz`. Deploy, open the HTTPS `onrender.com` URL, and test one synthetic enquiry.
+
+Render supplies `RENDER_EXTERNAL_HOSTNAME`. Optionally configure a random `DEMO_SESSION_SECRET` to maintain signing across restarts; otherwise the app generates one at startup. A signed browser session namespaces the supplied preset's synthetic event and contact IDs. The server reconstructs the approved payload, rejects cross-origin POST requests, and limits requests to 12 per browser session and 60 across the application per hour. Rate limits are in-memory and reset on server restart; this deliberately uses one Gunicorn worker. Free instances may cold-start, and n8n/Groq quotas still apply. This is not a production deployment; use a persistent rate limiter, authenticated users, separate CRM tenant, and a read-only scoped database role before exposing additional capabilities.
+
 ## AI assistance disclosure
 
 ChatGPT assisted with drafting the workflow, SQL, prompt variants, JavaScript validation/scoring, the evaluation harness, documentation, CRM dashboard and debugging. I imported the workflow, configured the credentials and database, executed live tests, inspected errors, and reviewed the design for the walkthrough. The implementation is intentionally small and understandable, and all evaluation results must come from real executions. The initial Supabase role permissions and model availability issues were identified through live testing and corrected/mitigated.

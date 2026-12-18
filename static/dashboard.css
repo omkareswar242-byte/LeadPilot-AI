@@ -98,3 +98,5 @@ footer { color: #96919e; }
 .toast { background: #37232d; border: 1px solid #9d4658; color: #fff2f5; box-shadow: 0 4px 16px #00000066; }
 button:focus-visible,a:focus-visible { outline-color: #ff5973; }
 .nav-item.active:hover { background: #3b2029; color: #fff3f5; }
+
+.demo-options.hosted { border-top: 0; padding-top: 0; margin-top: 0; margin-bottom: 18px; }
